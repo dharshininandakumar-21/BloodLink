@@ -93,7 +93,7 @@ blood-request-tracker/
 
 ### Donor Dashboard
 
-![Dashboard](Screenshots/Donor_dashboard.png)
+![Dashboard](Screenshots/donor_dashboard.png)
 
 ### Find Donors
 
@@ -107,6 +107,29 @@ blood-request-tracker/
 
 ![Mail](Screenshots/Requester_mail.png)
 
+---
+
+## 🔄 User Flow
+
+### Donor Flow
+```
+Register (role: donor) → Set blood group & location
+→ Dashboard: toggle availability
+→ Receive real-time notification when blood request matches
+→ Accept request → Navigate to hospital
+→ Update status: Going → Arrived → Completed
+→ Donation recorded in history
+```
+
+### Requester Flow
+```
+Register (role: requester) → Create emergency request
+→ System finds & notifies nearby donors
+→ Donor accepts → Live tracking begins
+→ See donor moving on map with live ETA
+→ Donation completed → Request closed
+→ Rate the donor
+```
 
 ### 1. Clone the Repository
 
@@ -249,30 +272,6 @@ Client runs on → `http://localhost:3000`
 - **Axios** — HTTP client
 - **Socket.io-client** — Real-time connection
 - **Context API** — Global state (auth + socket)
-
----
-
-## 🔄 User Flow
-
-### Donor Flow
-```
-Register (role: donor) → Set blood group & location
-→ Dashboard: toggle availability
-→ Receive real-time notification when blood request matches
-→ Accept request → Navigate to hospital
-→ Update status: Going → Arrived → Completed
-→ Donation recorded in history
-```
-
-### Requester Flow
-```
-Register (role: requester) → Create emergency request
-→ System finds & notifies nearby donors
-→ Donor accepts → Live tracking begins
-→ See donor moving on map with live ETA
-→ Donation completed → Request closed
-→ Rate the donor
-```
 
 ---
 
