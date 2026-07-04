@@ -77,6 +77,36 @@ blood-request-tracker/
 - npm or yarn
 
 ---
+## 📸 Screenshots
+
+### Register Page
+
+![Register](Screenshots/Register.png)
+
+### Index Page
+
+![Index](Screenshots/index.png)
+
+### Requester Dashboard
+
+![Dashboard](Screenshots/Requester_dashboard.png)
+
+### Donor Dashboard
+
+![Dashboard](Screenshots/Donor_dashboard.png)
+
+### Find Donors
+
+![Find](Screenshots/find_donors.png)
+
+### Live Tracking
+
+![Live Tracking](Screenshots/status.png)
+
+### Email
+
+![Mail](Screenshots/Requester_mail.png)
+
 
 ### 1. Clone the Repository
 
@@ -92,27 +122,6 @@ cd blood-request-tracker
 ```bash
 cd server
 npm install
-```
-
-Copy the env file and fill in your values:
-
-```bash
-cp .env.example .env
-```
-
-Edit `server/.env`:
-
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/blood_request_tracker
-JWT_SECRET=your_secret_key_here
-JWT_EXPIRES_IN=7d
-
-# Optional: Email notifications via Nodemailer + Gmail (100% free)
-GMAIL_USER=your_gmail_address@gmail.com
-GMAIL_APP_PASSWORD=your_16_char_app_password
-
-CLIENT_URL=http://localhost:3000
 ```
 
 Start the server:
@@ -140,29 +149,6 @@ npm start
 Client runs on → `http://localhost:3000`
 
 ---
-
-## 📧 Setting up Email Notifications (Nodemailer + Gmail)
-
-BloodLink sends out-of-app notifications by email instead of SMS. Nodemailer is a free, open-source library — there's no paid API or usage fee, and Gmail's SMTP sending limits are generous enough for a college project or testing.
-
-1. Use an existing Gmail account, or create a fresh one for the project.
-2. Turn on **2-Step Verification**: https://myaccount.google.com/security
-3. Create an **App Password**: https://myaccount.google.com/apppasswords
-   - Choose "Mail" as the app. Google gives you a 16-character code.
-   - Your normal Gmail login password will **not** work for SMTP — you need this App Password.
-4. In `server/.env`, set:
-   ```env
-   GMAIL_USER=your_gmail_address@gmail.com
-   GMAIL_APP_PASSWORD=your_16_char_app_password
-   ```
-   (Enter the 16 characters with no spaces.)
-5. Restart the server. Emails are sent automatically:
-   - to matching donors when a new blood request is created
-   - to the requester when a donor accepts their request
-   - to the requester as the donor's status updates (going / arrived / completed)
-6. If `GMAIL_USER` / `GMAIL_APP_PASSWORD` are left unset, the app still works fully — email sending is skipped and only logged as a warning, since it's a best-effort notification on top of the real-time Socket.io alerts.
-
-Note: Gmail's free SMTP has a daily sending limit (around 500 emails/day for regular accounts), which is far more than enough for development, demos, and testing. Never commit your App Password to source control.
 
 ## 🌐 API Endpoints
 
@@ -305,34 +291,6 @@ Register (role: requester) → Create emergency request
 - [x] Availability toggle
 - [x] Responsive design (mobile + desktop)
 - [x] Protected routes with role guards
-
----
-
-## 🧪 Test Credentials (after seeding)
-
-```
-Donor:
-  Email:    donor@test.com
-  Password: test123
-
-Requester:
-  Email:    requester@test.com
-  Password: test123
-```
-
----
-
-## 📦 Build for Production
-
-```bash
-# Build React frontend
-cd client
-npm run build
-
-# The build/ folder can be served by the Express server
-# Add this to server.js:
-# app.use(express.static(path.join(__dirname, '../client/build')))
-```
 
 ---
 
