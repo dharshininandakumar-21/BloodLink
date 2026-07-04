@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# environment
+.env
+
+# logs
+logs
+*.log
+
+# build
+build/
+dist/
+
+# cache
+.cache
+
+# OS
+.DS_Store
+Thumbs.db
+
+# vscode
+.vscode
+
+# coverage
+coverage/
+
+# npm
+npm-debug.log*
+
+# yarn
+yarn-debug.log*

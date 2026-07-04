@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-700 text-dark-50 font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply bg-blood-600 text-white px-5 py-2.5 rounded-xl font-medium text-sm
+           transition-all hover:bg-blood-500 hover:-translate-y-0.5
+           hover:shadow-lg hover:shadow-blood-900/30 active:scale-95 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-500 text-dark-50 border border-white/10 px-5 py-2.5 rounded-xl
+           font-medium text-sm transition-all hover:bg-dark-400 active:scale-95 disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-dark-100 border border-white/10 px-4 py-2 rounded-xl
+           text-sm transition-all hover:text-dark-50 hover:border-white/20 active:scale-95;
+  }
+
+  .btn-success {
+    @apply bg-emerald-900/30 text-emerald-400 border border-emerald-500/30 px-4 py-2
+           rounded-xl text-sm font-medium transition-all hover:bg-emerald-900/50;
+  }
+
+  .btn-danger {
+    @apply bg-blood-900/30 text-blood-400 border border-blood-600/30 px-4 py-2
+           rounded-xl text-sm font-medium transition-all hover:bg-blood-900/50;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-dark-600 border border-white/[0.07] rounded-2xl p-6;
+  }
+
+  .card-sm {
+    @apply bg-dark-600 border border-white/[0.07] rounded-xl p-4;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full bg-dark-500 border border-white/10 rounded-xl text-dark-50
+           text-sm px-3.5 py-3 outline-none transition-all placeholder-dark-200
+           focus:border-blood-600 focus:ring-2 focus:ring-blood-600/20;
+  }
+
+  .label {
+    @apply text-xs font-medium text-dark-100 mb-1.5 block;
+  }
+
+  /* Pills / Badges */
+  .pill-red    { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blood-900/40 text-blood-400; }
+  .pill-green  { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-900/30 text-emerald-400; }
+  .pill-amber  { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-900/30 text-amber-400; }
+  .pill-blue   { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-900/30 text-blue-400; }
+  .pill-gray   { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-dark-400 text-dark-100; }
+
+  /* Blood group badge */
+  .blood-badge {
+    @apply w-10 h-10 rounded-xl bg-blood-900/40 border border-blood-600/25
+           flex items-center justify-center text-blood-400 text-xs font-black
+           font-display flex-shrink-0;
+  }
+
+  /* Sidebar link */
+  .sidebar-link {
+    @apply flex items-center gap-3 text-dark-100 text-sm font-medium px-3 py-2.5
+           rounded-lg cursor-pointer transition-all hover:text-dark-50 hover:bg-dark-500
+           border-l-2 border-transparent;
+  }
+
+  .sidebar-link.active {
+    @apply text-dark-50 bg-dark-500 border-l-blood-600;
+  }
+
+  /* Request row */
+  .request-row {
+    @apply flex items-center gap-3.5 px-4 py-3.5 bg-dark-500 rounded-xl
+           cursor-pointer transition-all hover:bg-dark-400 border border-transparent
+           hover:border-white/10;
+  }
+
+  /* Metric card */
+  .metric {
+    @apply bg-dark-600 border border-white/[0.07] rounded-xl p-5;
+  }
+
+  .metric.highlight {
+    @apply border-blood-600 bg-blood-900/20;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn { animation: fadeIn 0.3s ease; }
